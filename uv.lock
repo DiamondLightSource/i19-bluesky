@@ -1505,8 +1505,8 @@ wheels = [
 
 [[package]]
 name = "dls-dodal"
-version = "3.1.1.dev2+gbe2f3082e"
-source = { git = "https://github.com/DiamondLightSource/dodal?rev=main#be2f3082e1a7fb0518fc28d9d1277f38dea94bcc" }
+version = "3.1.2.dev8+g685e3ba56"
+source = { git = "https://github.com/DiamondLightSource/dodal?rev=main#685e3ba56525e9d9eaf93cf1d7d7dc8abf3e2b7b" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
@@ -4427,7 +4427,7 @@ wheels = [
 
 [[package]]
 name = "ophyd-async"
-version = "0.21.5"
+version = "0.22.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bluesky" },
@@ -4440,11 +4440,12 @@ dependencies = [
     { name = "pyyaml" },
     { name = "scanspec" },
     { name = "stamina" },
+    { name = "typing-extensions" },
     { name = "velocity-profile" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ab/64/6ff50f5422d9d73c7c7ac4386f9c514ea54f35fadb11b062aaff619f119c/ophyd_async-0.21.5.tar.gz", hash = "sha256:e369c13550d82e134f2abd4b9784f89204de4f201da23ebb628892c27829fd04", size = 758690, upload-time = "2026-11-18T12:43:47.431Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/1b/9976bc96334a49a2ee551eff5966df7def8ad94144ecd85664cdd21aa7ef/ophyd_async-0.22.0.tar.gz", hash = "sha256:5aed59ccd28c2305bb4d88dbd1fa2f760bd99de500e5e397e63448d92d9a524e", size = 791437, upload-time = "2026-12-01T19:06:37.345Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ab/87/def907e88c84c42cae2580a5411ac7e916a62f54797e2683c5f93fc29890/ophyd_async-0.21.5-py3-none-any.whl", hash = "sha256:7a0f0084a5df9c66ef57177ae6e7ee327e5b75ebbef87d431adc3a855f15662d", size = 272046, upload-time = "2026-11-18T12:43:46.001Z" },
+    { url = "https://files.pythonhosted.org/packages/01/56/14ebe3a3363a46cf825f18abfa7ffe27692f446118d31d7181276878b92d/ophyd_async-0.22.0-py3-none-any.whl", hash = "sha256:3b085ec72f5821da9852839b657b9b23f7a3071859bdfd5635cf24f8c968707b", size = 279347, upload-time = "2026-12-01T19:06:36.167Z" },
 ]
 
 [package.optional-dependencies]
