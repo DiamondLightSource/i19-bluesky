@@ -103,9 +103,13 @@ async def test_set_eiger_params(
         mock_bps_wait.assert_called_once_with("eiger_setup")
 
 
+@patch("i19_bluesky.serial.device_setup_plans.eiger_setup_plans.Path.mkdir")
 @patch("i19_bluesky.serial.device_setup_plans.eiger_setup_plans.get_path_provider")
 def test_set_directory_and_filename(
-    mock_get_path_provider: MagicMock, parameters: SerialExperimentEh2, RE: RunEngine
+    mock_get_path_provider: MagicMock,
+    mock_mkdir: MagicMock,
+    parameters: SerialExperimentEh2,
+    RE: RunEngine,
 ):
     mock_path_provider = MagicMock(spec=UpdatingPathProvider)
     mock_get_path_provider.return_value = mock_path_provider
@@ -118,3 +122,4 @@ def test_set_directory_and_filename(
     mock_path_provider.update.assert_called_with(
         directory=Path("/tmp/i19-2/cm12345-1"), subdirectory="foo", prefix="bar_01"
     )
+    mock_mkdir.assert_called_once_with(exist_ok=True)

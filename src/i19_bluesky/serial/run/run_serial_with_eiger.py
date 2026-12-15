@@ -71,7 +71,6 @@ def main_collection_plan(
             {parameters.collection_directory.as_posix()} and filename to
             {filename_prefix} by updating the path provider."""
         )
-        parameters.collection_directory.mkdir(exist_ok=True)
         yield from set_collection_directory_and_filename(
             parameters.visit, parameters.dataset, filename_prefix
         )
