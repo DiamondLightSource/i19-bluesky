@@ -68,16 +68,23 @@ def main_collection_plan(
         filename_prefix: str, num_triggers: int, wells_to_collect: dict[str, tuple]
     ):
         # Create directory and update path provider
+        LOGGER.debug(
+            f"""Set current collection directory to
+            {parameters.collection_directory.as_posix()} and filename to
+            {filename_prefix} by updating the path provider."""
+        )
         parameters.collection_directory.mkdir(exist_ok=True)
         yield from set_collection_directory_and_filename(
             parameters.visit, parameters.dataset, filename_prefix
         )
+        # Prepare detector
         trigger_info = TriggerInfo(
             collections_per_event=num_triggers,
             number_of_events=1,
             trigger=DetectorTrigger.EXTERNAL_EDGE,
             livetime=parameters.exposure_time_s,
         )
+        LOGGER.debug(f"Trigger info for eiger: {trigger_info}")
         yield from bps.prepare(devices.eiger, trigger_info, wait=True)
         LOGGER.debug("Eiger prepare done!")
 
@@ -97,6 +104,7 @@ def main_collection_plan(
         yield from _collect(filename_prefix, n, run)
         # Update filenumber
         num += 1
+        LOGGER.info(f"{filename_prefix} completed.")
 
 
 # Entry point
