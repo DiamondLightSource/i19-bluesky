@@ -9,7 +9,7 @@ from i19_bluesky.serial.coordinate_system.sample_stage import (
     read_current_sample_stage_xyz_position,
     run_coordinate_system_test,
 )
-from i19_bluesky.serial.run.run_serial_eh2 import (
+from i19_bluesky.serial.run.run_serial_with_eiger import (
     run_eiger_collection,
 )
 from i19_bluesky.serial.ui_plans.ui_plans import (
