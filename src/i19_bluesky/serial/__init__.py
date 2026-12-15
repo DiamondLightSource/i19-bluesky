@@ -9,8 +9,8 @@ from i19_bluesky.serial.coordinate_system.sample_stage import (
     read_current_sample_stage_xyz_position,
     run_coordinate_system_test,
 )
-from i19_bluesky.serial.run.run_serial_with_panda import (
-    run_serial_with_panda,
+from i19_bluesky.serial.run.run_serial_eh2 import (
+    run_eiger_collection,
 )
 from i19_bluesky.serial.ui_plans.ui_plans import (
     move_backlight_in_via_ui,
@@ -20,7 +20,7 @@ __all__ = [
     # Composites and params
     "SerialCollectionEh2PandaComposite",
     # Entry point plans
-    "run_serial_with_panda",
+    "run_eiger_collection",
     # Coordinate system utils
     "read_current_sample_stage_xyz_position",
     "move_sample_stage",
