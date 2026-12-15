@@ -9,12 +9,10 @@ from i19_bluesky.serial.run.trigger_serial_collection import (
 )
 
 
-@patch("i19_bluesky.serial.run_panda_plans.trigger_serial_collection.bps.complete")
-@patch("i19_bluesky.serial.run_panda_plans.trigger_serial_collection.bps.kickoff")
-@patch("i19_bluesky.serial.run_panda_plans.trigger_serial_collection.bps.abs_set")
-@patch(
-    "i19_bluesky.serial.run_panda_plans.trigger_serial_collection.move_stage_x_and_z"
-)
+@patch("i19_bluesky.serial..trigger_serial_collection.bps.complete")
+@patch("i19_bluesky.serial.run.trigger_serial_collection.bps.kickoff")
+@patch("i19_bluesky.serial.run.trigger_serial_collection.bps.abs_set")
+@patch("i19_bluesky.serial.run.trigger_serial_collection.move_stage_x_and_z")
 def test_trigger_panda_call_order(
     mock_move_stage_x_and_z: MagicMock,
     mock_set_value_for_params: MagicMock,

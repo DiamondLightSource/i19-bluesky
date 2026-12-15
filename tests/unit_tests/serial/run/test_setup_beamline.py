@@ -11,14 +11,10 @@ from i19_bluesky.serial.run.setup_for_collection import (
 )
 
 
-@patch("i19_bluesky.serial.run_panda_plans.setup_for_collection.set_eiger_params")
-@patch(
-    "i19_bluesky.serial.run_panda_plans.setup_for_collection.setup_beamline_for_collection"
-)
-@patch(
-    "i19_bluesky.serial.run_panda_plans.setup_for_collection.open_experiment_shutter"
-)
-@patch("i19_bluesky.serial.run_panda_plans.setup_for_collection.bps.prepare")
+@patch("i19_bluesky.serial.run.setup_for_collection.set_eiger_params")
+@patch("i19_bluesky.serial.run.setup_for_collection.setup_beamline_for_collection")
+@patch("i19_bluesky.serial.run.setup_for_collection.open_experiment_shutter")
+@patch("i19_bluesky.serial.run.setup_for_collection.bps.prepare")
 async def test_setup_eh2_serial_collection(
     mock_prepare: MagicMock,
     mock_open_shutter: MagicMock,
