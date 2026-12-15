@@ -6,7 +6,7 @@ from ophyd_async.core import DetectorTrigger, TriggerInfo, set_mock_value
 from i19_bluesky.parameters.devices_composites import SerialCollectionEh2PandaComposite
 from i19_bluesky.parameters.serial_parameters import SerialExperimentEh2
 from i19_bluesky.serial.device_setup_plans.diffractometer_plans import DEAD_TIME_S
-from i19_bluesky.serial.run_panda_plans.setup_for_collection import (
+from i19_bluesky.serial.run.setup_for_collection import (
     setup_eh2_serial_collection,
 )
 

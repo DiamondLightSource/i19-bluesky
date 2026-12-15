@@ -9,7 +9,7 @@ from i19_bluesky.serial.coordinate_system.sample_stage import (
     read_current_sample_stage_xyz_position,
     run_coordinate_system_test,
 )
-from i19_bluesky.serial.run_panda_plans.run_serial_with_panda import (
+from i19_bluesky.serial.run.run_serial_with_panda import (
     run_serial_with_panda,
 )
 from i19_bluesky.serial.ui_plans.ui_plans import (

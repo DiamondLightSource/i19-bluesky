@@ -30,7 +30,7 @@ from i19_bluesky.serial.panda_plans.panda_setup_plans import (
     reset_panda,
     setup_panda_for_rotation,
 )
-from i19_bluesky.serial.run_panda_plans.trigger_serial_collection import (
+from i19_bluesky.serial.run.trigger_serial_collection import (
     trigger_serial_collection,
 )
 

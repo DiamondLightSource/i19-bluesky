@@ -4,7 +4,7 @@ from bluesky.run_engine import RunEngine
 
 from i19_bluesky.parameters.devices_composites import SerialCollectionEh2PandaComposite
 from i19_bluesky.parameters.serial_parameters import SerialExperimentEh2
-from i19_bluesky.serial.run_panda_plans.trigger_serial_collection import (
+from i19_bluesky.serial.run.trigger_serial_collection import (
     trigger_serial_collection,
 )
 
