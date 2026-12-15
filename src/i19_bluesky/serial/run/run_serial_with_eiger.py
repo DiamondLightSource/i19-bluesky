@@ -13,9 +13,6 @@ from i19_bluesky.log import LOGGER
 from i19_bluesky.parameters.devices_composites import SerialCollectionEh2PandaComposite
 from i19_bluesky.parameters.serial_parameters import SerialExperimentEh2
 from i19_bluesky.plans.optics_hutch_control_plans import close_experiment_shutter
-from i19_bluesky.serial.device_setup_plans.diffractometer_plans import (
-    move_sample_stage_back,
-)
 from i19_bluesky.serial.device_setup_plans.eiger_setup_plans import (
     set_collection_directory_and_filename,
     set_eiger_params,
@@ -40,10 +37,11 @@ def clean_up_at_end(
     panda: HDFPanda,
     serial_stages: XYZPhiStage,
     shutter: AccessControlledShutter,
-):
+) -> MsgGenerator:
     LOGGER.info("Disarm panda and reset configuration from yaml")
     yield from reset_panda(panda)
-    yield from move_sample_stage_back(serial_stages, rot_axis_start)
+    LOGGER.info("Move diffractometer back to start position")
+    yield from bps.abs_set(serial_stages.phi, rot_axis_start, wait=True)
     LOGGER.info("Close experiment shutter")
     yield from close_experiment_shutter(shutter)
 

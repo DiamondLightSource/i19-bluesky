@@ -11,18 +11,8 @@ from ophyd_async.core import get_mock_put
 from i19_bluesky.parameters.serial_parameters import SerialExperimentEh2
 from i19_bluesky.serial.device_setup_plans.diffractometer_plans import (
     move_detector_stage,
-    move_sample_stage_back,
     setup_sample_stage,
 )
-
-
-async def test_move_sample_stage_back(
-    serial_stages: XYZPhiStage,
-    RE: RunEngine,
-):
-    RE(move_sample_stage_back(serial_stages, 4.0))
-    mock_phi = get_mock_put(serial_stages.phi.user_setpoint)
-    mock_phi.assert_called_once_with(4.0)
 
 
 async def test_setup_sample_stage(
