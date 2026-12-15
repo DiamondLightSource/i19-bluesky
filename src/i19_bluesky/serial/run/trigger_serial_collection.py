@@ -32,19 +32,8 @@ def trigger_serial_collection(
     for i, (well_num, coords) in enumerate(wells_to_collect.items()):
         yield from move_stage_x_and_z(coords[0], coords[2], serial_stages)
         LOGGER.info(f"Moved to well {well_num}")
-        if i % 2 == 0:  # even in list
-            LOGGER.info(f"Rotate {scan_start} to {scan_end}")
-            yield from bps.abs_set(
-                serial_stages.phi,
-                scan_end,
-                wait=True,
-            )
-        else:  # odd idx in list
-            LOGGER.info(f"Rotate {scan_end} to {scan_start}")
-            yield from bps.abs_set(
-                serial_stages.phi,
-                scan_start,
-                wait=True,
-            )
+        position_to_reach = scan_end if i % 2 == 0 else scan_start
+        LOGGER.info(f"Start rotation to {position_to_reach}")
+        yield from bps.abs_set(serial_stages.phi, position_to_reach, wait=True)
     LOGGER.info("Run complete eiger")
     yield from bps.complete(eiger, wait=True)

@@ -9,11 +9,32 @@ from i19_bluesky.serial.run.trigger_serial_collection import (
 )
 
 
-@patch("i19_bluesky.serial..trigger_serial_collection.bps.complete")
+@patch("i19_bluesky.serial.run.trigger_serial_collection.bps.complete")
+@patch("i19_bluesky.serial.run.trigger_serial_collection.bps.kickoff")
+async def test_trigger_collection_on_single_well(
+    mock_kickoff: MagicMock,
+    mock_complete: MagicMock,
+    devices: SerialCollectionEh2PandaComposite,
+    RE: RunEngine,
+):
+    wells_to_collect = {"02": (1, 0, 2)}
+
+    RE(
+        trigger_serial_collection(
+            0.0, 90.0, wells_to_collect, devices.eiger, devices.serial_stages
+        )
+    )
+
+    assert await devices.serial_stages.phi.user_readback.get_value() == 90.0
+    assert await devices.serial_stages.x.user_readback.get_value() == 1.0
+    assert await devices.serial_stages.z.user_readback.get_value() == 2.0
+
+
+@patch("i19_bluesky.serial.run.trigger_serial_collection.bps.complete")
 @patch("i19_bluesky.serial.run.trigger_serial_collection.bps.kickoff")
 @patch("i19_bluesky.serial.run.trigger_serial_collection.bps.abs_set")
 @patch("i19_bluesky.serial.run.trigger_serial_collection.move_stage_x_and_z")
-def test_trigger_panda_call_order(
+def test_trigger_serial_call_order(
     mock_move_stage_x_and_z: MagicMock,
     mock_set_value_for_params: MagicMock,
     mock_kickoff: MagicMock,
@@ -39,9 +60,6 @@ def test_trigger_panda_call_order(
         )
     )
     expected_calls = [
-        call.mock_setup_panda_for_rotation(
-            parameters.panda_rotation_params, devices.panda, devices.serial_stages
-        ),
         call.mock_kickoff(devices.eiger, wait=True),
         call.mock_move_stage_x_and_z(0, 0, devices.serial_stages),
         call.mock_move_stage_x_and_z(1, 0, devices.serial_stages),
