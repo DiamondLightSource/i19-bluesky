@@ -35,7 +35,7 @@ from i19_bluesky.serial.run_panda_plans.trigger_serial_collection import (
 )
 
 
-# Common setup plans - detector independent
+# Common setup plans - detector independent (mostly)
 def beamline_setup_tasks(
     parameters: SerialExperimentEh2, devices: SerialCollectionEh2PandaComposite
 ):
@@ -88,7 +88,7 @@ def clean_up_at_end(
 # Actual collection plan
 def main_collection_plan(
     parameters: SerialExperimentEh2,
-    devices: SerialCollectionEh2PandaComposite = inject(),
+    devices: SerialCollectionEh2PandaComposite,
 ) -> MsgGenerator:
     # Things that need to be done once at start and that's it:
     yield from beamline_setup_tasks(parameters, devices)
@@ -109,12 +109,8 @@ def main_collection_plan(
         yield from set_collection_directory_and_filename(
             parameters.visit, parameters.dataset, filename_prefix
         )
-        # Set ntriggers
-        # See https://github.com/bluesky/ophyd-async/issues/1288
-        LOGGER.info(f"Set ntriggers to {parameters.total_num_images}")
-        yield from bps.abs_set(devices.eiger.detector.ntrigger, num_triggers, wait=True)
         trigger_info = TriggerInfo(
-            collections_per_event=1,
+            collections_per_event=num_triggers,
             number_of_events=1,
             trigger=DetectorTrigger.EXTERNAL_EDGE,
             livetime=parameters.exposure_time_s,
