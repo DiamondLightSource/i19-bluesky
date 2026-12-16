@@ -122,4 +122,4 @@ def test_set_directory_and_filename(
     mock_path_provider.update.assert_called_with(
         directory=Path("/tmp/i19-2/cm12345-1"), subdirectory="foo", prefix="bar_01"
     )
-    mock_mkdir.assert_called_once_with(parent=True, exist_ok=True)
+    mock_mkdir.assert_called_once_with(parents=True, exist_ok=True)
