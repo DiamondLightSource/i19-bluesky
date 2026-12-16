@@ -105,7 +105,6 @@ def main_collection_plan(
 
 
 # Entry point
-@bpp.run_decorator()
 def run_eiger_collection(
     parameters: SerialExperimentEh2,
     devices: SerialCollectionEh2PandaComposite = inject(),
