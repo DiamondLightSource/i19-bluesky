@@ -141,7 +141,7 @@ def set_collection_directory_and_filename(
 ) -> MsgGenerator:
     """Update root folder for collection and filename"""
     full_path = visit_directory / dataset_directory
-    full_path.mkdir(exist_ok=True)
+    full_path.mkdir(parent=True, exist_ok=True)
 
     async def set_directory_and_prefix():
         LOGGER.debug("Getting path provider")
