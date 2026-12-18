@@ -21,7 +21,7 @@ DEFAULT_PULSE_WIDTH_US = 50  # Eiger only sees rising edge
 class DeviceSettingsConstants:
     PANDA_SERIAL_FILENAME = "panda_serial_config"
     PANDA_STANDARD_FILENAME = "panda_standard_config"
-    PANDA_DIR = Path("i19-bluesky/src/i19_bluesky/panda_config_files").absolute()
+    PANDA_DIR = Path(__file__).absolute().parents[2] / "panda_config_files"
 
 
 def arm_panda(panda: HDFPanda) -> MsgGenerator[None]:

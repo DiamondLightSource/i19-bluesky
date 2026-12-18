@@ -1,0 +1,124 @@
+import bluesky.plan_stubs as bps
+import bluesky.preprocessors as bpp
+from bluesky.utils import MsgGenerator
+from dodal.common import inject
+from dodal.devices.beamlines.i19.access_controlled.shutter import (
+    AccessControlledShutter,
+)
+from dodal.devices.motors import XYZPhiStage
+from ophyd_async.core import DetectorTrigger, TriggerInfo
+from ophyd_async.fastcs.panda import HDFPanda
+
+from i19_bluesky.log import LOGGER
+from i19_bluesky.parameters.devices_composites import SerialCollectionEh2PandaComposite
+from i19_bluesky.parameters.serial_parameters import SerialExperimentEh2
+from i19_bluesky.plans.optics_hutch_control_plans import close_experiment_shutter
+from i19_bluesky.serial.device_setup_plans.eiger_setup_plans import (
+    set_collection_directory_and_filename,
+    set_eiger_params,
+)
+from i19_bluesky.serial.panda_plans.panda_setup_plans import (
+    reset_panda,
+)
+from i19_bluesky.serial.run.setup_for_collection import beamline_setup_tasks
+from i19_bluesky.serial.run.trigger_serial_collection import (
+    trigger_serial_collection,
+)
+
+
+def on_abort_plan(serial_stages: XYZPhiStage, exception: Exception) -> MsgGenerator:
+    LOGGER.warning("ABORT CURRENT COLLECTION")
+    LOGGER.warning(exception)
+    yield from bps.abs_set(serial_stages.phi.motor_stop, 1, wait=True)
+
+
+def clean_up_at_end(
+    rot_axis_start: float,
+    panda: HDFPanda,
+    serial_stages: XYZPhiStage,
+    shutter: AccessControlledShutter,
+) -> MsgGenerator:
+    LOGGER.info("Disarm panda and reset configuration from yaml")
+    yield from reset_panda(panda)
+    LOGGER.info("Move diffractometer back to start position")
+    yield from bps.abs_set(serial_stages.phi, rot_axis_start, wait=True)
+    LOGGER.info("Close experiment shutter")
+    yield from close_experiment_shutter(shutter)
+
+
+# Actual collection plan
+def main_collection_plan(
+    parameters: SerialExperimentEh2,
+    devices: SerialCollectionEh2PandaComposite,
+) -> MsgGenerator:
+    # Things that need to be done once at start and that's it:
+    yield from beamline_setup_tasks(parameters, devices)
+    # Read energy and wavelength from dcm to then set up eiger
+    energ_in_kev = yield from bps.rd(devices.energy_device.energy_in_kev)
+    wavelength_in_a = yield from bps.rd(devices.energy_device.wavelength_in_a)
+    yield from set_eiger_params(
+        parameters, energ_in_kev, wavelength_in_a, devices.eiger
+    )
+
+    @bpp.stage_decorator([devices.eiger])
+    @bpp.run_decorator()
+    def _collect(
+        filename_prefix: str, num_triggers: int, wells_to_collect: dict[str, tuple]
+    ):
+        # Create directory and update path provider
+        LOGGER.debug(
+            f"""Set current collection directory to
+            {parameters.collection_directory.as_posix()} and filename to
+            {filename_prefix} by updating the path provider."""
+        )
+        yield from set_collection_directory_and_filename(
+            parameters.visit, parameters.dataset, filename_prefix
+        )
+        # Prepare detector
+        trigger_info = TriggerInfo(
+            collections_per_event=num_triggers,
+            number_of_events=1,
+            trigger=DetectorTrigger.EXTERNAL_EDGE,
+            livetime=parameters.exposure_time_s,
+        )
+        LOGGER.debug(f"Trigger info for eiger: {trigger_info}")
+        yield from bps.prepare(devices.eiger, trigger_info, wait=True)
+        LOGGER.debug("Eiger prepare done!")
+
+        yield from trigger_serial_collection(
+            parameters.panda_rotation_params.scan_start_deg,
+            parameters.panda_rotation_params.scan_end_deg,
+            wells_to_collect,
+            devices.eiger,
+            devices.serial_stages,
+        )
+
+    num = 1
+    filename_template = f"{parameters.filename_prefix}_%02d"
+    for n, run in zip(parameters.num_images_per_run, parameters.run_list, strict=True):
+        filename_prefix = filename_template % num
+        # DO the collection
+        yield from _collect(filename_prefix, n, run)
+        # Update filenumber
+        num += 1
+        LOGGER.info(f"{filename_prefix} completed.")
+
+
+# Entry point
+def run_eiger_collection(
+    parameters: SerialExperimentEh2,
+    devices: SerialCollectionEh2PandaComposite = inject(),
+) -> MsgGenerator:
+    yield from bpp.contingency_wrapper(
+        main_collection_plan(parameters, devices),
+        except_plan=lambda e: (yield from on_abort_plan(devices.serial_stages, e)),
+        final_plan=lambda: (
+            yield from clean_up_at_end(
+                parameters.rot_axis_start,
+                devices.panda,
+                devices.serial_stages,
+                devices.shutter,
+            )
+        ),
+        auto_raise=False,
+    )

@@ -5,7 +5,6 @@ from dodal.devices.beamlines.i19.diffractometer import (
 )
 from dodal.devices.motors import XYZPhiStage
 
-from i19_bluesky.log import LOGGER
 from i19_bluesky.parameters.components import RotationParams
 
 DEAD_TIME_S = 50 * 1e-6  # To account for time2 set on the panda
@@ -40,13 +39,6 @@ def setup_sample_stage(
     )
     if wait:
         yield from bps.wait(group=group)
-
-
-def move_sample_stage_back(
-    serial_stages: XYZPhiStage, phi_start: float
-) -> MsgGenerator:
-    LOGGER.info("Move diffractometer back to start position")
-    yield from bps.abs_set(serial_stages.phi, phi_start, wait=True)
 
 
 def move_stage_x_and_z(
