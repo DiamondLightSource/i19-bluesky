@@ -2750,7 +2750,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "blueapi", specifier = "==1.21.1" },
+    { name = "blueapi", specifier = ">=1.18.0" },
     { name = "build" },
     { name = "copier" },
     { name = "import-linter" },
