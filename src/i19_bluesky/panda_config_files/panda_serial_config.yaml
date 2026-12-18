@@ -644,7 +644,7 @@ pulse.1.out_capture: false
 pulse.1.pulses: 0
 pulse.1.step: 0.0
 pulse.1.step_units: s
-pulse.1.trig: SEQ1.OUTA
+pulse.1.trig: SEQ2.OUTA
 pulse.1.trig_delay: 0
 pulse.1.trig_edge: Rising
 pulse.1.width: 0.0
