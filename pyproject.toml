@@ -38,7 +38,7 @@ requires-python = ">=3.11"
 [dependency-groups]
 dev = [
     "build",
-    "blueapi >= 1.18.0",         # To avoid it taking up space in cluster
+    "blueapi == 1.21.1",         # To avoid it taking up space in cluster
     "copier",
     "ipython",
     "import-linter",
