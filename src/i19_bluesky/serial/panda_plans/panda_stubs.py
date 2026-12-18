@@ -22,7 +22,6 @@ class DeviceSettingsConstants:
     PANDA_SERIAL_FILENAME = "panda_serial_config"
     PANDA_STANDARD_FILENAME = "panda_standard_config"
     PANDA_DIR = Path(__file__).absolute().parents[2] / "panda_config_files"
-    # PANDA_DIR = Path("/dls_sw/i19-2/software/bluesky/i19-bluesky/src/i19_bluesky/panda_config_files").absolute()
 
 
 def arm_panda(panda: HDFPanda) -> MsgGenerator[None]:

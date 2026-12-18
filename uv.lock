@@ -525,7 +525,7 @@ wheels = [
 
 [[package]]
 name = "bluesky"
-version = "1.15.1"
+version = "1.16.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cycler" },
@@ -540,9 +540,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/83/2e5d1956a1c4cd3d4f0bb34605cc2b11f2ce33e48249773292b27e6bba88/bluesky-1.15.1.tar.gz", hash = "sha256:956e161a8f34f698af28edcd501db118fa793a6c43241001e30ed8c6aaabd95c", size = 513978, upload-time = "2026-05-06T14:06:40.116Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/24/fb/9d72f62bb19fa10fad013a6039e51162ebaac84713a06a167083c4b68775/bluesky-1.16.0.tar.gz", hash = "sha256:e89884e5eb4e4e502d4f1e929f6862ed6827ad48272a928583bf67d2f1745261", size = 516370, upload-time = "2026-10-29T17:13:07.145Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8e/99/cc217b2a727fdf730d0c0064bc8c03473dfe5d0528f2bd0c4f59fdab4179/bluesky-1.15.1-py3-none-any.whl", hash = "sha256:7b3a0f04cf2bb0a7907771e014e59fe6fced777347df8df84adec7239f6c3d2a", size = 372701, upload-time = "2026-05-06T14:06:38.618Z" },
+    { url = "https://files.pythonhosted.org/packages/da/ca/ad113309c25d01d2166a0ed17fcdcfa453dbf267147d9e9530928dda82a6/bluesky-1.16.0-py3-none-any.whl", hash = "sha256:674b6547bcab7f4dcaf5d403ce2225d52711cbfa363853ce5e2cf5119b802d60", size = 369254, upload-time = "2026-10-29T17:13:05.466Z" },
 ]
 
 [package.optional-dependencies]
@@ -1505,8 +1505,8 @@ wheels = [
 
 [[package]]
 name = "dls-dodal"
-version = "3.1.2.dev10+gbe1916169"
-source = { git = "https://github.com/DiamondLightSource/dodal?rev=main#be19161690d7716386f0afdbe8e4fe3808c30c5f" }
+version = "3.1.2.dev14+g65b4bfa3a"
+source = { git = "https://github.com/DiamondLightSource/dodal?rev=main#65b4bfa3a458370c9e34f594545dcb101c398558" }
 dependencies = [
     { name = "aiofiles" },
     { name = "aiohttp" },
@@ -4427,7 +4427,7 @@ wheels = [
 
 [[package]]
 name = "ophyd-async"
-version = "0.22.0"
+version = "0.23.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bluesky" },
@@ -4443,9 +4443,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "velocity-profile" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e0/1b/9976bc96334a49a2ee551eff5966df7def8ad94144ecd85664cdd21aa7ef/ophyd_async-0.22.0.tar.gz", hash = "sha256:5aed59ccd28c2305bb4d88dbd1fa2f760bd99de500e5e397e63448d92d9a524e", size = 791437, upload-time = "2026-12-01T19:06:37.345Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a3/27/da6e7a827d5ada42d889a73fcf57cc65f87d9035062fa9f5437b5ffaf28c/ophyd_async-0.23.0.tar.gz", hash = "sha256:bf735d44d8a1e7db3e1d5a845270255b79e30f262ae1585311a054f754474881", size = 812942, upload-time = "2026-12-11T17:24:37.015Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/01/56/14ebe3a3363a46cf825f18abfa7ffe27692f446118d31d7181276878b92d/ophyd_async-0.22.0-py3-none-any.whl", hash = "sha256:3b085ec72f5821da9852839b657b9b23f7a3071859bdfd5635cf24f8c968707b", size = 279347, upload-time = "2026-12-01T19:06:36.167Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/2c/96c5546c2c49210b2bd057b177c4910139117256729bfab1e4685d13fb05/ophyd_async-0.23.0-py3-none-any.whl", hash = "sha256:584097e71e13da28313fb41f1f3bbf0562ff5555c8c1c250fbc7faa104ec11bf", size = 287313, upload-time = "2026-12-11T17:24:35.95Z" },
 ]
 
 [package.optional-dependencies]
